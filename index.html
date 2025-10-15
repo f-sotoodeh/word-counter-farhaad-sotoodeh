@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Word Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1em;
+            transition: background-color 0.5s;
+        }
+        textarea {
+            width: 80%;
+            max-width: 600px;
+            height: 15em;
+            margin-bottom: 1em;
+            padding: 1em;
+            font-size: 16px;
+        }
+        button {
+            padding: 1em;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 1em;
+        }
+        #results {
+            font-size: 18px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="margin-bottom: 0;">Word Counter</h1>
+    <p id="subheadline"></p>
+    <br>
+    <textarea id="inputText" placeholder="Enter your text here..."></textarea>
+    <button onclick="changeBackground()">Change Background Color</button>
+    <div id="results"></div>
+
+    <script>
+        // Variables and DOM elements
+        const inputText = document.getElementById('inputText');
+        const resultsDiv = document.getElementById('results');
+        const colors = ['#FFCDD2', '#F8BBD0', '#E1BEE7', '#D1C4E9', '#C5CAE9', '#BBDEFB', '#B3E5FC', '#B2EBF2', '#B2DFDB', '#C8E6C9', '#DCEDC8', '#F0F4C3', '#FFF9C4', '#FFECB3', '#FFE0B2', '#FFCCBC'];
+        const funnySubHeadlines = [
+            "Word Count Wizardry: From A to Z!",
+            "Counting Words Like a Pro: No Text Too Long!",
+            "Epic Saga Analyzer: We Count, You Write!",
+            "From Letters to Legends: Your Text, Our Count!",
+            "Word Count Extravaganza: Every Word Matters!",
+            "Count Your Words Before They Run Off the Page!",
+            "Letters, Words, Sentences: We’re the Nosy Neighbor of Your Text!",
+            "Toss Your Text in the Blender, We’ll Count the Chunks!",
+            "Weigh Your Words, No Gym Membership Needed!",
+            "Text Tally: We Count, You Take the Credit!",
+            "From Single Letters to Epic Sagas, We Count It All!",
+            "Count Your Words Before They Start a Word Riot!",
+            "Word Count Fiesta: Every Word Gets a Party Hat!",
+            "Text Tally: Because Every Word Deserves a Score!",
+            "Count Your Words Like a Boss: No Text Too Big!",
+            "From Letters to Legends: We Count, You Conquer!",
+        ];
+
+        // Function to count letters, words, and sentences
+        function countText() {
+            const text = inputText.value;
+
+            // Count letters (excluding spaces and punctuation)
+            const letters = text.replace(/[^a-zA-Z]/g, '').length;
+
+            // Count words (split by whitespace, filter out empty strings)
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0).length;
+
+            // Count sentences (split by .!?, filter out empty strings)
+            const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0).length;
+
+            // Additional metric: average word length
+            const avgWordLength = letters / (words || 1);
+
+            // Update DOM with results
+            resultsDiv.innerHTML = `
+                <p>Letters: ${letters}</p>
+                <p>Words: ${words}</p>
+                <p>Sentences: ${sentences}</p>
+                <p>Average Word Length: ${avgWordLength.toFixed(2)} characters</p>
+            `;
+        }
+
+        // Event listener for text input
+        inputText.addEventListener('input', countText);
+
+        // Function to generate random background color
+        function changeBackground() {
+            let randomNumber = Math.floor(Math.random() * colors.length);
+            document.body.style.backgroundColor = colors[randomNumber];
+            document.getElementById('subheadline').innerText = funnySubHeadlines[randomNumber];
+        }
+
+        // Initial setup
+        changeBackground();
+        countText();
+    </script>
+</body>
+</html>
